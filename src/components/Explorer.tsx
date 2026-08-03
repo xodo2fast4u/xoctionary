@@ -1,0 +1,72 @@
+'use client';
+
+import { useState } from 'react';
+
+export function Explorer() {
+  const [word, setWord] = useState('happiness');
+  const [response, setResponse] = useState(
+    `{\n  "data": [\n    {\n      "word": "happiness",\n      "wordtype": "noun",\n      "definition": "A fortunate accidental discovery."\n    }\n  ],\n  "meta": { "count": 1 }\n}`,
+  );
+  const [loading, setLoading] = useState(false);
+
+  async function run() {
+    setLoading(true);
+    try {
+      const result = await fetch(`/xpi/v1/words/${encodeURIComponent(word)}`);
+      const body = await result.json();
+      setResponse(JSON.stringify(body, null, 2));
+    } catch {
+      setResponse(
+        JSON.stringify(
+          {
+            error: {
+              code: 'REQUEST_FAILED',
+              message: 'The request could not be completed.',
+              action: 'Check the service and try again.',
+            },
+          },
+          null,
+          2,
+        ),
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="explorer">
+      <div className="explorer-top">
+        <div>
+          <span className="method">GET</span>
+          <span className="endpoint">/xpi/v1/words/{word || 'word'}</span>
+        </div>
+        <button className="run" onClick={run}>
+          {loading ? 'Running' : 'Try it'}
+        </button>
+      </div>
+      <div className="explorer-grid">
+        <div className="explorer-form">
+          <label>
+            Word
+            <input value={word} onChange={(event) => setWord(event.target.value)} maxLength={64} />
+          </label>
+          <div className="param-row">
+            <span>PATH</span>
+            <span>word</span>
+            <span>string</span>
+            <b>required</b>
+          </div>
+          <p>Returns every dictionary definition attached to an exact word.</p>
+        </div>
+        <div className="explorer-response">
+          <div className="response-head">
+            <span>Response</span>
+            <span>200 OK</span>
+          </div>
+          <pre>{response}</pre>
+        </div>
+      </div>
+    </div>
+  );
+}
