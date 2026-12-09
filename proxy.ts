@@ -33,4 +33,4 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/api/:path*', '/((?!_next/static|_next/image|favicon.ico).*)'] };
+export const config = { matcher: ['/xpi/:path*', '/((?!_next/static|_next/image|favicon.ico).*)'] };

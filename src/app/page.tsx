@@ -1,64 +1,50 @@
+import Link from 'next/link';
 import { CodeTabs } from '@/src/components/CodeTabs';
 import { Explorer } from '@/src/components/Explorer';
 import { Logo } from '@/src/components/Logo';
+import { ThemeSwitch } from '@/src/components/ThemeSwitch';
 
 const features = [
-  [
-    '01',
-    'Exact word lookup',
-    'Resolve every definition for a word through a clean versioned endpoint.',
-  ],
+  ['01', 'Exact word lookup', 'Get every definition for a word through one versioned endpoint.'],
   [
     '02',
-    'Search, filter & paginate',
-    'Search prefixes, filter by word type, sort results and paginate safely.',
+    'Search and paginate',
+    'Search word prefixes, filter by word type, choose a sort and set a page size.',
   ],
-  [
-    '03',
-    'SQLite-backed data layer',
-    'A compact open source dictionary database with 176,023 definitions.',
-  ],
+  ['03', 'SQLite database', 'Query a compact dictionary database containing 176,023 definitions.'],
   [
     '04',
-    'Built for production',
-    'Validation, rate limits, security headers, structured errors and server only logs.',
+    'Ready for applications',
+    'Validation, rate limits, security headers, structured errors and server logs are included.',
   ],
-  [
-    '05',
-    'Simple JSON',
-    'Predictable resources, status codes, metadata and developer friendly responses.',
-  ],
-  [
-    '06',
-    'Open source',
-    'Inspect the implementation, database lineage, API contract and deployment setup.',
-  ],
+  ['05', 'Plain JSON', 'Responses use predictable fields, status codes and request metadata.'],
+  ['06', 'Open source', 'Read the code, database details, API contract and deployment setup.'],
 ];
 
 const faq = [
   [
     'Is Xoctionary free?',
-    'Yes. The API and application are released as an open source project. Hosting capacity and operational limits still apply to any deployed instance.',
+    'Yes. The API and application are open source. Hosting capacity and operational limits apply to any deployed instance.',
   ],
   [
     'What is in the database?',
-    'The supplied SQLite database contains 176,023 definitions in an entries table with word, wordtype and definition fields.',
+    'The SQLite database contains 176,023 definitions in an entries table with word, wordtype and definition fields.',
   ],
   [
     'Does the API require an API key?',
-    'No. Xoctionary is designed as a no authentication public dictionary API, protected with request validation and rate limiting instead.',
+    'No. Xoctionary is a public dictionary API. Request validation and rate limiting protect the service instead of API keys.',
   ],
   [
     'Can I search and paginate?',
-    'Yes. The collection endpoint supports search, word type filtering, sorting, page numbers and bounded page sizes.',
+    'Yes. The collection endpoint supports prefix search, word type filters, sorting, page numbers and page sizes from 1 to 100.',
   ],
   [
-    'Where are errors and logs handled?',
-    'Clients receive concise actionable error objects with a request ID. Detailed structured logs stay on the server.',
+    'How are errors and logs handled?',
+    'Clients receive an HTTP status and an error object with a code, message, action and request ID. Stack traces and server logs stay on the server.',
   ],
   [
     'Can I self host it?',
-    'Yes. The repository includes the Next.js application, API routes, SQLite integration, environment configuration and container setup.',
+    'Yes. The repository includes the Next.js application, API routes, SQLite setup, environment configuration and container setup.',
   ],
 ];
 
@@ -70,45 +56,43 @@ export default function Home() {
         <div className="nav-links">
           <a href="#features">Features</a>
           <a href="#explorer">API</a>
-          <a href="#quickstart">Quick start</a>
-          <a href="/docs">Docs</a>
+          <a href="#quickstart">Examples</a>
+          <Link href="/docs">Docs</Link>
           <a href="https://github.com/xodo2fast4u/xoctionary" target="_blank" rel="noreferrer">
-            GitHub ↗
+            Source
           </a>
         </div>
-        <a className="nav-button" href="/docs">
-          Read docs <span>↗</span>
-        </a>
+        <ThemeSwitch />
+        <Link className="nav-button" href="/docs">
+          Read docs
+        </Link>
       </nav>
 
       <section className="hero section">
         <h1>
-          A dictionary API
+          One endpoint.
           <br />
-          <em>built for builders.</em>
+          <em>Every word.</em>
         </h1>
         <p>
-          176,023 definitions. One clean REST interface. Built for apps, prototypes and products
-          that need reliable word data.
+          Search 176,023 definitions through one small REST API. It works with apps, prototypes and
+          products that need word data.
         </p>
         <div className="hero-actions">
-          <a className="primary" href="/docs">
-            Get started <span>↗</span>
-          </a>
+          <Link className="primary" href="/docs">
+            Read the API docs
+          </Link>
           <a
             className="secondary"
             href="https://github.com/xodo2fast4u/xoctionary"
             target="_blank"
             rel="noreferrer"
           >
-            View source <span>↗</span>
+            View source
           </a>
         </div>
         <div className="terminal">
           <div className="terminal-bar">
-            <span></span>
-            <span></span>
-            <span></span>
             <b>request</b>
           </div>
           <div>
@@ -124,16 +108,16 @@ export default function Home() {
       <section className="section features" id="features">
         <div className="section-intro">
           <div>
-            <span className="label">FEATURES</span>
+            <span className="label">Features</span>
             <h2>
-              Everything you need.
+              The parts you need.
               <br />
-              <em>Nothing you don't.</em>
+              <em>Nothing extra.</em>
             </h2>
           </div>
           <p>
-            A focused dictionary service designed around predictable REST resources, fast SQLite
-            lookups and a developer experience that stays out of your way.
+            A small dictionary service with predictable endpoints, fast SQLite lookups and a clear
+            JSON contract.
           </p>
         </div>
         <div className="feature-grid">
@@ -163,16 +147,15 @@ export default function Home() {
       <section className="section explorer-section" id="explorer">
         <div className="section-intro">
           <div>
-            <span className="label">API EXPLORER</span>
             <h2>
-              Try an endpoint
+              Try the API
               <br />
-              <em>before you build.</em>
+              <em>in the browser.</em>
             </h2>
           </div>
           <p>
-            Every endpoint is versioned, bounded, validated and documented. Use the explorer to make
-            a real request against your local instance.
+            Enter a word and send a real request to this instance. The response shows the JSON that
+            your application receives.
           </p>
         </div>
         <Explorer />
@@ -181,16 +164,15 @@ export default function Home() {
       <section className="section response-section">
         <div className="section-intro">
           <div>
-            <span className="label">EXAMPLE RESPONSE</span>
             <h2>
-              JSON that reads
+              A response you can
               <br />
-              <em>like a contract.</em>
+              <em>read and use.</em>
             </h2>
           </div>
           <p>
-            No mystery fields. No leaking stack traces. Successful responses carry data and useful
-            metadata while errors explain what happened and what to do next.
+            Successful responses contain data and count metadata. Errors contain the status, a code,
+            a short message and a next step.
           </p>
         </div>
         <div className="response-layout">
@@ -198,15 +180,15 @@ export default function Home() {
             <div className="response-item active">
               <span>200</span>
               <div>
-                <b>Successful lookup</b>
-                <p>One or more definitions returned with count metadata.</p>
+                <b>Word found</b>
+                <p>One or more definitions with count metadata.</p>
               </div>
             </div>
             <div className="response-item">
               <span>400</span>
               <div>
                 <b>Invalid request</b>
-                <p>Input failed validation before reaching the database.</p>
+                <p>The input failed validation before database access.</p>
               </div>
             </div>
             <div className="response-item">
@@ -220,7 +202,7 @@ export default function Home() {
               <span>429</span>
               <div>
                 <b>Rate limited</b>
-                <p>Too many requests were received in the current window.</p>
+                <p>The request limit for the current window was reached.</p>
               </div>
             </div>
           </div>
@@ -233,8 +215,8 @@ export default function Home() {
   "data": [
     {
       "word": "happiness",
-      "wordtype": "noun",
-      "definition": "A fortunate accidental discovery."
+      "wordtype": "n.",
+      "definition": "Good luck; good fortune; prosperity."
     }
   ],
   "meta": {
@@ -248,17 +230,13 @@ export default function Home() {
       <section className="section quickstart" id="quickstart">
         <div className="section-intro">
           <div>
-            <span className="label">QUICK START</span>
             <h2>
-              One endpoint.
+              One request.
               <br />
-              <em>Every stack.</em>
+              <em>Many languages.</em>
             </h2>
           </div>
-          <p>
-            Use the same REST contract from Node.js, PHP, Python, Rust, serverless functions or a
-            simple shell.
-          </p>
+          <p>Call the same endpoint from JavaScript, PHP, Python, Go, Rust or a shell.</p>
         </div>
         <CodeTabs />
       </section>
@@ -266,33 +244,32 @@ export default function Home() {
       <section className="section why">
         <div className="why-grid">
           <div>
-            <span className="label">WHY XOCTIONARY</span>
             <h2>
-              Small API.
+              Small surface.
               <br />
-              <em>Serious engineering.</em>
+              <em>Clear behavior.</em>
             </h2>
           </div>
           <div className="why-copy">
             <p className="large">
-              The project keeps the surface area intentionally small so you can ship faster,
-              understand it quickly, and operate it with confidence.
+              Xoctionary limits the API surface so its endpoints are quick to understand and
+              straightforward to operate.
             </p>
             <div className="principles">
               <div>
                 <b>01</b>
-                <span>Predictable URLs</span>
-                <p>Versioned and hierarchical resources make integrations stable.</p>
+                <span>Stable URLs</span>
+                <p>Versioned paths keep resources consistent.</p>
               </div>
               <div>
                 <b>02</b>
-                <span>Safe by default</span>
-                <p>Queries are parameterized and inputs are validated before database access.</p>
+                <span>Safe database access</span>
+                <p>Queries use parameters and inputs are validated first.</p>
               </div>
               <div>
                 <b>03</b>
-                <span>Actionable failures</span>
-                <p>Every client error gives developers a reason, a next step and a request ID.</p>
+                <span>Useful failures</span>
+                <p>Errors include a reason, a request ID and a next step.</p>
               </div>
             </div>
           </div>
@@ -302,16 +279,15 @@ export default function Home() {
       <section className="section stats">
         <div className="section-intro">
           <div>
-            <span className="label">BY THE NUMBERS</span>
             <h2>
-              Compact data.
+              One database.
               <br />
-              <em>Useful reach.</em>
+              <em>Useful data.</em>
             </h2>
           </div>
           <p>
-            The current dictionary dataset is built for fast lookup and straightforward integration
-            rather than a sprawling language platform.
+            The supplied dictionary dataset is sized for lookup and integration without moving into
+            a broad language platform.
           </p>
         </div>
         <div className="stats-grid">
@@ -329,7 +305,7 @@ export default function Home() {
           </div>
           <div>
             <strong>12</strong>
-            <span>quick start examples</span>
+            <span>code examples</span>
           </div>
         </div>
       </section>
@@ -337,14 +313,13 @@ export default function Home() {
       <section className="section faq">
         <div className="section-intro">
           <div>
-            <span className="label">FAQ</span>
             <h2>
-              Questions worth
+              Common questions
               <br />
-              <em>answering.</em>
+              <em>and plain answers.</em>
             </h2>
           </div>
-          <p>Short answers for the things you need to know before shipping an integration.</p>
+          <p>What to know before adding Xoctionary to a project.</p>
         </div>
         <div className="faq-list">
           {faq.map(([question, answer], index) => (
@@ -361,28 +336,23 @@ export default function Home() {
       </section>
 
       <section className="section docs-cta">
-        <div className="cta-mark">x</div>
-        <span className="label">DOCUMENTATION</span>
         <h2>
-          Start with one
+          Make a GET
           <br />
-          <em>GET request.</em>
+          <em>request.</em>
         </h2>
-        <p>
-          Read the API reference, inspect the source or run Xoctionary locally with your own
-          dictionary database.
-        </p>
+        <p>Read the API reference or run Xoctionary locally with its own dictionary database.</p>
         <div className="hero-actions">
-          <a className="primary" href="/docs">
-            Open documentation <span>↗</span>
-          </a>
+          <Link className="primary" href="/docs">
+            Open documentation
+          </Link>
           <a
             className="secondary"
             href="https://github.com/xodo2fast4u/xoctionary"
             target="_blank"
             rel="noreferrer"
           >
-            GitHub <span>↗</span>
+            View source
           </a>
         </div>
       </section>
@@ -391,13 +361,13 @@ export default function Home() {
         <div>
           <Logo />
           <p>
-            Developer-friendly English dictionary API
+            English dictionary REST API
             <br />
-            Developed by Xodobyte.
+            Built by Xodobyte.
           </p>
         </div>
         <div className="footer-links">
-          <a href="/docs">Documentation</a>
+          <Link href="/docs">Documentation</Link>
           <a href="https://github.com/xodo2fast4u/xoctionary" target="_blank" rel="noreferrer">
             Source
           </a>

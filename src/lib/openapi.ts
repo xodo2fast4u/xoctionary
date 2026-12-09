@@ -4,7 +4,7 @@ export const openapi = {
     title: 'Xoctionary API',
     version: '1.0.0',
     description:
-      'A developer-friendly English dictionary API built for apps, prototypes and products that need reliable word data.',
+      'An English dictionary REST API for word lookup and search in apps, prototypes and products.',
   },
   servers: [{ url: '/xpi/v1' }],
   paths: {

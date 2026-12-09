@@ -1,6 +1,6 @@
 export function Logo() {
   return (
-    <a className="logo" href="#top" aria-label="Xoctionary home">
+    <a className="logo" href="/" aria-label="Xoctionary home">
       xoctionary<span>+</span>
     </a>
   );

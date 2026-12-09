@@ -31,7 +31,7 @@ export default function Image() {
         }}
       >
         xoctionary
-        <span style={{ color: '#d8ff45', fontSize: 24, marginLeft: '4px' }}>+</span>
+        <span style={{ color: '#e5737a', fontSize: 24, marginLeft: '4px' }}>+</span>
       </div>
       <div
         style={{
@@ -42,7 +42,7 @@ export default function Image() {
           maxWidth: '780px',
         }}
       >
-        A developer-friendly dictionary API
+        A small English dictionary REST API
       </div>
       <div
         style={{
@@ -55,7 +55,7 @@ export default function Image() {
           fontSize: 22,
         }}
       >
-        <div style={{ display: 'flex', color: '#d8ff45' }}>
+        <div style={{ display: 'flex', color: '#e5737a' }}>
           GET
           <span style={{ color: '#bcbcbc', marginLeft: '12px' }}>/xpi/v1/words/serendipity</span>
         </div>

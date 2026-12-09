@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import { Logo } from '@/src/components/Logo';
+import { ThemeSwitch } from '@/src/components/ThemeSwitch';
 
 const endpoints = [
   ['GET', '/xpi/v1/words/{word}', 'Exact word lookup', 'Returns all definitions for one word.'],
@@ -6,16 +8,16 @@ const endpoints = [
     'GET',
     '/xpi/v1/words',
     'Search dictionary',
-    'Search prefixes, filter by word type, sort, and paginate.',
+    'Search prefixes, filter by word type, sort and paginate.',
   ],
   ['GET', '/xpi/v1/random', 'Random entry', 'Returns one randomly selected dictionary entry.'],
   [
     'GET',
     '/xpi/v1/stats',
     'Database statistics',
-    'Returns counts for entries, unique words, and word types.',
+    'Returns entry, unique word and word type counts.',
   ],
-  ['GET', '/xpi/v1/health', 'Service health', 'Returns a minimal readiness state.'],
+  ['GET', '/xpi/v1/health', 'Service health', 'Returns the service readiness state.'],
   ['GET', '/xpi/v1/openapi', 'OpenAPI contract', 'Returns the machine readable API description.'],
 ];
 
@@ -27,29 +29,30 @@ export default function DocsPage() {
       <nav className="nav">
         <Logo />
         <div className="nav-links">
-          <a href="/#features">Features</a>
-          <a href="/#explorer">API</a>
-          <a href="/#quickstart">Quick start</a>
-          <a href="/docs">Docs</a>
+          <Link href="/#features">Features</Link>
+          <Link href="/#explorer">API</Link>
+          <Link href="/#quickstart">Examples</Link>
+          <Link href="/docs">Docs</Link>
           <a href="https://github.com/xodo2fast4u/xoctionary" target="_blank" rel="noreferrer">
-            GitHub ↗
+            Source
           </a>
         </div>
-        <a className="nav-button" href="/">
+        <ThemeSwitch />
+        <Link className="nav-button" href="/">
           Home
-        </a>
+        </Link>
       </nav>
       <div className="docs-wrap">
         <div className="docs-header">
-          <span className="label">DOCUMENTATION · V1</span>
+          <p className="hero-kicker">API reference</p>
           <h1>
             Xoctionary API
             <br />
             <em>Reference.</em>
           </h1>
           <p>
-            A developer-friendly English dictionary API with predictable resources, bounded queries
-            and clean JSON responses.
+            English dictionary lookup and search with versioned resources, bounded queries and JSON
+            responses.
           </p>
         </div>
         <section>
@@ -88,8 +91,8 @@ export default function DocsPage() {
   "data": [
     {
       "word": "happiness",
-      "wordtype": "noun",
-      "definition": "A fortunate accidental discovery."
+      "wordtype": "n.",
+      "definition": "Good luck; good fortune; prosperity."
     }
   ],
   "meta": { "count": 1 }
@@ -124,12 +127,12 @@ export default function DocsPage() {
             </div>
             <div>
               <b>sort</b>
-              <span>word | wordtype</span>
-              <p>Sort field.</p>
+              <span>word or wordtype</span>
+              <p>Field used to sort results.</p>
             </div>
             <div>
               <b>order</b>
-              <span>asc | desc</span>
+              <span>asc or desc</span>
               <p>Sort direction.</p>
             </div>
           </div>
@@ -141,9 +144,9 @@ export default function DocsPage() {
           </div>
           <div className="error-note">
             <p>
-              Errors return an HTTP status plus an object containing a stable code, a generic
-              message, a clear action and a request ID. Internal stack traces, SQL details,
-              credentials and server logs never cross the API boundary.
+              Errors include an HTTP status and an object with a stable code, a short message, a
+              clear action and a request ID. SQL details, credentials and stack traces stay on the
+              server.
             </p>
           </div>
         </section>
